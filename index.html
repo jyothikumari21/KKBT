@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada Builds the Resources, America Builds the AI?</title>
+<style>
+:root{
+  --bg:#f4f2ed; --tint:#e9e7e0; --card:#fffefa; --ink:#17252b;
+  --mute:#647276; --rule:#d8d8d0; --ca:#c33b2e; --us:#263e55;
+  --te:#287b70; --am:#d79a35; --gr:#a9afb8;
+  --sans:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.72;-webkit-font-smoothing:antialiased}
+::selection{background:#e9b8a8;color:#17252b}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ca);z-index:30;box-shadow:0 0 12px rgba(195,59,46,.45)}
+
+/* HERO */
+.hero{
+  position:relative;isolation:isolate;min-height:100vh;padding:110px 0 76px;color:#fff;
+  display:flex;align-items:center;overflow:hidden;
+  background:#142b37 url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85') center/cover no-repeat;
+}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(8,22,31,.94) 0%,rgba(8,22,31,.78) 48%,rgba(8,22,31,.30) 100%),
+  linear-gradient(0deg,rgba(8,22,31,.45),transparent 60%)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#f0b6a7}
+.hero h1{font-size:clamp(3rem,7vw,6.3rem);max-width:14ch;letter-spacing:-.045em;line-height:.98;margin:22px 0 26px}
+.dek{font-size:clamp(1.1rem,2vw,1.35rem);max-width:60ch;margin:0;color:rgba(255,255,255,.88)}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;border:1px solid rgba(255,255,255,.3);background:rgba(9,25,34,.76);backdrop-filter:blur(12px)}
+.chain a{display:block;padding:14px 16px;text-decoration:none;color:#fff;border-right:1px solid rgba(255,255,255,.16);border-top:4px solid var(--c);position:relative;transition:background .25s}
+.chain a:last-child{border-right:0}
+.chain a:hover{background:rgba(255,255,255,.12)}
+.chain small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.68)}
+.chain b{display:block;font-size:1.45rem;margin:2px 0;line-height:1.1}
+.chain em{font-style:normal;font-size:.8rem;color:rgba(255,255,255,.68)}
+.chain a:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);background:#102632;color:#f0b6a7;font-weight:700;z-index:2;width:18px;text-align:center}
+.cue{margin-top:34px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cue span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* SCROLLY */
+#scrolly{position:relative;padding:40px 0 20px;background:var(--bg)}
+#scrolly .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:56px;align-items:start}
+figure.stage{order:2}
+article{order:1}
+figure.stage{position:sticky;top:0;height:100vh;margin:0;display:flex;align-items:center;z-index:1}
+.card{width:100%;margin:0;background:var(--card);border:1px solid rgba(23,37,43,.14);border-top:5px solid var(--c,var(--ca));box-shadow:0 18px 55px rgba(23,37,43,.09);border-radius:5px;overflow:hidden;transition:border-color .5s}
+.tag{padding:16px 22px 0;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--c,var(--ca));transition:color .5s}
+.ctitle{padding:6px 22px 0;font-size:1.28rem;line-height:1.25;letter-spacing:-.02em;margin:0}
+.csub{padding:2px 22px 0;font-size:.8rem;color:var(--mute);margin:0}
+.body{padding:18px 22px 6px;min-height:340px;transition:opacity .22s ease}
+.body.swap{opacity:0}
+figcaption{padding:10px 22px 14px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--mute);background:#faf9f5}
+figcaption .read{display:block;color:var(--ink);font-size:.85rem;margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.c-ca{background:var(--ca)}.c-us{background:var(--us)}.c-te{background:var(--te)}.c-am{background:var(--am)}.c-gr{background:var(--gr)}
+
+article{position:relative;z-index:2}
+.step{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;opacity:.28;transition:opacity .45s ease}
+.step.is-active{opacity:1}
+.step .inner{background:var(--card);border:1px solid rgba(23,37,43,.12);border-left:5px solid var(--c);padding:26px 26px 22px;box-shadow:12px 12px 0 rgba(23,37,43,.06)}
+.step .pic{height:170px;margin:-26px -26px 22px;background-size:cover;background-position:center}
+.chap{font-size:.72rem;text-transform:uppercase;letter-spacing:.17em;font-weight:800;color:var(--c)}
+.step h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.08;margin:8px 0 14px;letter-spacing:-.035em}
+.step p{font-size:1.02rem;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 4px;border-top:3px solid var(--c)}
+.stats div{padding:12px 14px 4px 0}
+.stats strong{display:block;font-size:2rem;line-height:1.05;color:var(--c);letter-spacing:-.04em}
+.stats span{font-size:.8rem;color:var(--mute);display:block;margin-top:3px}
+.caution{margin-top:14px;padding:10px 14px;background:var(--tint);border-left:3px solid var(--c);font-size:.88rem}
+
+/* bars */
+.hr{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--tint)}
+.hr:last-child{border-bottom:0}
+.hl{font-size:.86rem;line-height:1.25}
+.b{position:relative;height:21px;margin:2px 0}
+.b i{position:absolute;top:0;height:100%;left:0;width:0;min-width:2px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.go .b i{width:var(--w)}
+.b span{position:absolute;top:0;line-height:21px;font-size:.78rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .6s .5s}
+.go .b span{opacity:1}
+.lr{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--tint)}
+.lr:last-child{border-bottom:0}
+.lr .hl{font-size:.86rem;line-height:1.25}
+.lr.focus .hl{font-weight:700}
+.rk{display:inline-block;width:1.5em;color:var(--mute);font-weight:700;font-size:.78rem}
+.lt{position:relative;height:22px}
+.lt .track{position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--rule)}
+.lt .stem{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.lt .dot{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(23,37,43,.18);transition:left .9s cubic-bezier(.2,.7,.2,1)}
+.lt .lv{position:absolute;top:0;line-height:22px;font-size:.78rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .6s .5s}
+.go .lt .stem{width:var(--w)}
+.go .lt .dot{left:var(--w)}
+.go .lt .lv{opacity:1}
+svg text{font-family:var(--sans)}
+.ax{font-size:11px;fill:var(--mute)}
+.note{font-size:11.5px;fill:var(--ink)}
+.row-l{font-size:12.5px;fill:var(--ink)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.go .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s ease}
+.fadein{opacity:0}
+.ext{opacity:0;transition:opacity .7s ease .9s}
+.ext-on .ext{opacity:1}
+.extline{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s ease}
+.ext-on .extline{stroke-dashoffset:0}
+.go .fadein{opacity:1;transition:opacity .8s .6s}
+
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;padding:8px 11px;font-size:.8rem;line-height:1.4;max-width:260px;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+#tip b{display:block;margin-bottom:2px}#tip span{color:#c9ced6}
+
+/* VERDICT */
+.verdict{position:relative;overflow:hidden;padding:110px 0 90px;background:#142b37;color:#fff}
+.verdict:before{content:'';position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(circle at 12% 25%,rgba(195,59,46,.20),transparent 38%),
+ radial-gradient(circle at 85% 65%,rgba(40,123,112,.22),transparent 42%)}
+.verdict .wrap{position:relative}
+.verdict h2{font-size:clamp(2.5rem,5vw,4.5rem);max-width:24ch;letter-spacing:-.045em;line-height:1.05;margin:14px 0 18px}
+.verdict .dek{color:rgba(255,255,255,.78)}
+.vc{display:grid;grid-template-columns:repeat(5,1fr);margin:34px 0 8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.vc>div{padding:14px 16px;border-right:1px solid rgba(255,255,255,.13);border-top:4px solid var(--c);background:rgba(255,255,255,.035);transition:transform .25s,background .25s}
+.vc>div:hover{transform:translateY(-3px);background:rgba(255,255,255,.08)}
+.vc>div:last-child{border-right:0}
+.vc small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);display:block}
+.vc h3{margin:3px 0 6px;font-size:1.15rem}
+.vc .big{font-size:1.7rem;line-height:1.05;color:var(--c)}
+.vc p{font-size:.82rem;color:rgba(255,255,255,.65);margin:6px 0 0}
+.levers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid rgba(255,255,255,.3)}
+.levers div{padding:22px 22px 10px 0}
+.levers h3{margin:0 0 6px;font-size:1.2rem}
+.levers p{margin:0;font-size:.93rem;color:rgba(255,255,255,.72)}
+
+.srcs{background:#e5e3dc;padding:34px 0 48px;font-size:.84rem}
+.srcs h3{margin:0 0 8px;font-size:1.1rem}
+.srcs .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.srcs ul{margin:0;padding-left:18px}.srcs li{margin:4px 0}
+
+@media(max-width:940px){
+  #scrolly .wrap{display:block;padding:0 16px}
+  figure.stage{height:56vh;top:0;padding:10px 0;background:var(--bg)}
+  .body{min-height:0;padding:10px 12px 2px}
+  .tag,.ctitle,.csub,figcaption{padding-left:14px;padding-right:14px}
+  .ctitle{font-size:1.02rem}
+  figcaption .read{font-size:.78rem}
+  .step{min-height:85vh;justify-content:flex-end;padding-bottom:30px}
+  .step .pic{height:120px}
+  .chain{grid-template-columns:1fr}.chain a{border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .chain a:not(:last-child)::after{display:none}
+  .vc{grid-template-columns:1fr 1fr}
+  .levers,.srcs .cols{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}.hr,.lr{grid-template-columns:1fr;gap:4px}.vc{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .step,.body,.b i,.b span,.draw,.fadein,.ext,.extline,.lt .stem,.lt .dot,.lt .lv{transition:none!important}
+  .extline{stroke-dashoffset:0}.ext{opacity:1}
+  .draw{stroke-dashoffset:0}.fadein{opacity:1}
+}
+
+/* NARRATED PRESENTATION CONTROLS */
+.playerbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1000;width:min(760px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:11px 14px;background:rgba(20,43,55,.96);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.28);backdrop-filter:blur(10px);font-family:var(--sans)}
+.playerbar button{border:0;border-radius:7px;padding:9px 13px;background:#f0b6a7;color:#17252b;font-weight:750;cursor:pointer;white-space:nowrap}
+.playerbar button.secondary{background:rgba(255,255,255,.14);color:#fff}
+.playerbar button:disabled{opacity:.45;cursor:not-allowed}
+.playerinfo{min-width:0;flex:1}.playerstatus{font-size:.78rem;color:rgba(255,255,255,.76);display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}.playertrack{height:5px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}.playerfill{height:100%;width:0;background:#f0b6a7;transition:width .15s linear}
+.playerhint{font-size:.68rem;color:rgba(255,255,255,.62);white-space:nowrap}
+@media(max-width:560px){.playerbar{bottom:8px;gap:7px;padding:8px}.playerbar button{padding:8px 9px;font-size:.78rem}.playerhint{display:none}.playerstatus{font-size:.7rem}}
+body.narration-playing, body.narration-playing html{scroll-behavior:auto !important}
+.playerbar{transition:opacity .25s ease,transform .25s ease}
+.playerbar.playerbar-hidden{opacity:0;transform:translate(-50%,130%);pointer-events:none}
+
+
+</style>
+</head>
+<body>
+
+<div class="playerbar" id="narrationPlayer" role="region" aria-label="Narrated presentation controls">
+  <button id="playNarration">▶ Play</button>
+  <button id="pauseNarration" class="secondary" disabled>Ⅱ Pause</button>
+  <button id="restartNarration" class="secondary">↺ Restart</button>
+  <div class="playerinfo">
+    <div class="playerstatus"><span id="narrationStatus">Ready · narration synchronised to the story</span><span id="narrationClock">0:00 / 6:54</span></div>
+    <div class="playertrack"><div class="playerfill" id="narrationFill"></div></div>
+  </div>
+  <span class="playerhint">1.06× speed</span>
+</div>
+<audio id="storyAudio" preload="metadata"></audio>
+<script>
+(() => {
+  const audio = document.getElementById('storyAudio');
+  const play = document.getElementById('playNarration');
+  const status = document.getElementById('narrationStatus');
+  play.disabled = true;
+  status.textContent = 'Loading presentation narration…';
+  const files = Array.from({length: 19}, (_, i) => 'audio/part' + String(i).padStart(2, '0') + '.txt');
+  Promise.all(files.map(async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error('Could not load ' + path);
+    return response.text();
+  })).then(parts => {
+    audio.src = 'data:audio/mpeg;base64,' + parts.join('');
+    audio.load();
+    play.disabled = false;
+    status.textContent = 'Ready · narration synchronised to the story';
+  }).catch(error => {
+    status.textContent = 'Narration unavailable. Check network access and reload the page.';
+    console.error(error);
+  });
+})();
+</script>
+
+<div id="tip" hidden></div>
+<div class="prog" id="prog"></div>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="eyebrow">A visual investigation · Canada &amp; United States · 2015–2025</div>
+    <h1>Canada Builds the Resources, America Builds the AI?</h1>
+    <p class="dek">Artificial intelligence may feel digital, but its economy rests on physical inputs: minerals, electricity, infrastructure and capital. Canada enters that chain with major resource advantages. This story follows the money, and the jobs, to ask where the value actually stays.</p>
+    <nav class="chain" aria-label="The numbers at a glance">
+      <a href="#s-trade1" style="--c:var(--ca)"><small>Trade</small><b>71.7%</b><em>of exports go to the U.S.</em></a>
+      <a href="#s-min1" style="--c:var(--te)"><small>Critical minerals</small><b>59%</b><em>sold to the U.S.</em></a>
+      <a href="#s-pow1" style="--c:var(--am)"><small>Electricity</small><b>10.6 TWh</b><em>net exports, 2025</em></a>
+      <a href="#s-ai3" style="--c:var(--us)"><small>Infrastructure</small><b>337 MW</b><em>AI data-centre capacity</em></a>
+      <a href="#s-ai1" style="--c:var(--us)"><small>AI investment</small><b>US$4.3B</b><em>vs US$285.9B in the U.S.</em></a>
+    </nav>
+    <div class="cue"><span>↓</span> Scroll to begin</div>
+  </div>
+</section>
+
+<section id="scrolly">
+  <div class="wrap">
+
+    <figure class="stage" id="stage">
+      <div class="card" id="card">
+        <div class="tag" id="tag"></div>
+        <h3 class="ctitle" id="ctitle"></h3>
+        <p class="csub" id="csub"></p>
+        <div class="body" id="body"></div>
+        <figcaption><span class="read" id="read"></span><span id="srcl"></span></figcaption>
+      </div>
+    </figure>
+
+    <article>
+
+      <!-- TRADE -->
+      <div class="step" id="s-trade1" data-view="trade1" data-chap="Chapter 1 · Trade dependence" style="--c:var(--ca)">
+        <div class="inner">
+          <div class="pic" style="background-image:linear-gradient(0deg,rgba(10,28,38,.15),rgba(10,28,38,.02)),url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1100&q=80')"></div>
+          <div class="chap">Chapter 1 — Trade dependence</div>
+          <h2>Start with the relationship.</h2>
+          <p>Roughly three of every four dollars Canada earns from selling goods abroad comes from one country. Follow the line from 2015: it hovers in the mid-70s and peaks at 77.2% in 2023.</p>
+          <div class="stats"><div><strong>77.2%</strong><span>U.S. share of goods exports at the 2023 peak</span></div><div><strong>≈3 in 4</strong><span>export dollars, year after year</span></div></div>
+        </div>
+      </div>
+      <div class="step" id="s-trade2" data-view="trade2" data-chap="Chapter 1 · Trade dependence" style="--c:var(--ca)">
+        <div class="inner">
+          <div class="chap">Chapter 1 — Trade dependence</div>
+          <h2>Then, in 2025, the line breaks.</h2>
+          <p>The U.S. share fell by more than four points, the largest one-year drop in the decade. Exports to all other countries grew 17.2%.</p>
+          <div class="stats"><div><strong>71.7%</strong><span>U.S. share of goods exports, 2025 (75.9% in 2024)</span></div><div><strong>+17.2%</strong><span>exports to all other countries, 2025</span></div></div>
+          <p>Diversification has begun, but the U.S. still takes more than seven dollars in ten. So what exactly is Canada sending south?</p>
+        </div>
+      </div>
+
+      <!-- MINERALS -->
+      <div class="step" id="s-min1" data-view="min1" data-chap="Chapter 2 · Critical minerals" style="--c:var(--te)">
+        <div class="inner">
+          <div class="pic" style="background-image:linear-gradient(0deg,rgba(10,28,38,.12),rgba(10,28,38,.02)),url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1100&q=80')"></div>
+          <div class="chap">Chapter 2 — Critical minerals</div>
+          <h2>Canada is strongest closer to the physical end of the chain.</h2>
+          <p>Canada sold C$51.1 billion of critical minerals in 2023. But the further a mineral moves toward finished components, the smaller Canada's surplus gets.</p>
+          <div class="stats"><div><strong>C$14.8B</strong><span>trade surplus at the primary stage</span></div><div><strong>C$1.4B</strong><span>surplus once semi-fabricated</span></div></div>
+        </div>
+      </div>
+      <div class="step" id="s-min2" data-view="min2" data-chap="Chapter 2 · Critical minerals" style="--c:var(--te)">
+        <div class="inner">
+          <div class="chap">Chapter 2 — Critical minerals</div>
+          <h2>Aluminum, potash, copper and nickel lead.</h2>
+          <p>Most major minerals are net exports. Copper and nickel, both used in power grids and electronics, sit near the top. The buyer is overwhelmingly one country.</p>
+          <div class="stats"><div><strong>59%</strong><span>of critical-mineral exports went to the U.S.</span></div><div><strong>C$51.1B</strong><span>critical minerals sold, 2023</span></div></div>
+        </div>
+      </div>
+
+      <!-- POWER -->
+      <div class="step" id="s-pow1" data-view="pow1" data-chap="Chapter 3 · Electricity" style="--c:var(--am)">
+        <div class="inner">
+          <div class="pic" style="background-image:linear-gradient(0deg,rgba(10,28,38,.12),rgba(10,28,38,.02)),url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1100&q=80')"></div>
+          <div class="chap">Chapter 3 — Electricity</div>
+          <h2>The digital economy still needs power.</h2>
+          <p>Canada and the U.S. share one connected grid, but Canada's spare power is shrinking. The Canada Energy Regulator points to drought hitting hydropower, rising demand at home, and U.S. West prices pushed up partly by data-centre, AI and crypto loads.</p>
+          <p>Start with what Canada buys. Electricity imports from the U.S. were about the same in 2025 as in 2023.</p>
+          <div class="stats"><div><strong>21.7 → 22.1</strong><span>TWh imports, 2023 to 2025</span></div><div><strong>≈+2%</strong><span>change in imports</span></div></div>
+        </div>
+      </div>
+      <div class="step" id="s-pow2" data-view="pow2" data-chap="Chapter 3 · Electricity" style="--c:var(--am)">
+        <div class="inner">
+          <div class="chap">Chapter 3 — Electricity</div>
+          <h2>Net exports are now down by about 60%.</h2>
+          <p>Now add what Canada sells. Exports fell from 49.5 TWh to 32.7 TWh while imports held steady. In 2024 they were already 28% below 2023, the lowest since 2004.</p>
+          <div class="stats"><div><strong>≈−34%</strong><span>electricity exports, 2023 to 2025</span></div><div><strong>27.8 → 10.6</strong><span>TWh net exports, a drop of about 62%</span></div></div>
+          <div class="caution"><b>Not claimed:</b> that Canadian power runs U.S. AI. The point is that power is tightening on both sides of the border just as computing becomes more power-hungry.</div>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div class="step" id="s-ai1" data-view="ai1" data-chap="Chapter 4 · AI investment" style="--c:var(--us)">
+        <div class="inner">
+          <div class="pic" style="background-image:linear-gradient(0deg,rgba(10,28,38,.15),rgba(10,28,38,.02)),url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1100&q=80')"></div>
+          <div class="chap">Chapter 4 — AI investment</div>
+          <h2>Then the scale changes.</h2>
+          <p>In 2025, private AI investment in the United States reached US$285.9 billion, compared with US$4.3 billion in Canada, which ranks fifth in the world.</p>
+          <div class="stats"><div><strong>67×</strong><span>U.S. vs Canada private AI investment</span></div><div><strong>5th</strong><span>Canada's global rank</span></div></div>
+        </div>
+      </div>
+      <div class="step" id="s-ai2" data-view="ai2" data-chap="Chapter 4 · AI investment" style="--c:var(--us)">
+        <div class="inner">
+          <div class="chap">Chapter 4 — AI investment</div>
+          <h2>The gap shows up in new companies too.</h2>
+          <p>Canada's 79 newly funded AI companies put it seventh. The U.S. count is about 25 times higher.</p>
+          <div class="stats"><div><strong>1,953</strong><span>newly funded AI companies, U.S.</span></div><div><strong>79</strong><span>newly funded AI companies, Canada</span></div></div>
+        </div>
+      </div>
+      <div class="step" id="s-ai3" data-view="ai3" data-chap="Chapter 4 · AI investment" style="--c:var(--us)">
+        <div class="inner">
+          <div class="chap">Chapter 4 — AI investment</div>
+          <h2>Canada is building computing capacity, mostly on paper.</h2>
+          <p>About 337 MW exists, against roughly 5.5 GW needed by 2030. Officials say the 20 GW of proposed data centres is not a forecast, and much of it would serve large U.S. technology firms.</p>
+          <div class="stats"><div><strong>0.34 GW</strong><span>installed AI data-centre capacity</span></div><div><strong>≈6%</strong><span>of the estimated 2030 need</span></div></div>
+        </div>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="step" id="s-ppl1" data-view="ppl1" data-chap="Chapter 5 · The people" style="--c:var(--am)">
+        <div class="inner">
+          <div class="pic" style="background-image:linear-gradient(0deg,rgba(10,28,38,.15),rgba(10,28,38,.02)),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=80')"></div>
+          <div class="chap">Chapter 5 — The people</div>
+          <h2>For those starting out, the first rung is thinning.</h2>
+          <p>Statistics Canada tracked jobs from November 2022, when ChatGPT became widely available, to December 2025. In coding-intensive work, employment for ages 15 to 29 is flat while ages 30 to 49 are up almost 30%.</p>
+          <div class="stats"><div><strong>≈0%</strong><span>change, coding jobs held by ages 15–29</span></div><div><strong>≈+30%</strong><span>change, coding jobs held by ages 30–49</span></div></div>
+        </div>
+      </div>
+      <div class="step" id="s-ppl2" data-view="ppl2" data-chap="Chapter 5 · The people" style="--c:var(--am)">
+        <div class="inner">
+          <div class="chap">Chapter 5 — The people</div>
+          <h2>Entry-level openings fell furthest.</h2>
+          <p>Junior coding vacancies, those needing three years' experience or less, fell about 60%.</p>
+          <div class="stats"><div><strong>≈−60%</strong><span>coding vacancies needing ≤3 years' experience</span></div><div><strong>≈−45%</strong><span>comparable other jobs</span></div></div>
+          <div class="caution"><b>Read with care:</b> the authors say it is unclear how much is AI versus post-pandemic adjustment or trade tension.</div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+<section class="verdict" id="verdict">
+  <div class="wrap">
+    <div class="eyebrow">The ending question</div>
+    <h2>Canada already helps power the AI economy. Can it capture more of the value?</h2>
+    <p class="dek">The evidence shows a country with strong resource, mineral and energy advantages next to the world's largest private AI investment market. The strategic issue is not whether Canada participates, but how far downstream that participation can move.</p>
+    <div class="vc">
+      <div style="--c:var(--ca)"><small>Trade</small><h3>Dependent</h3><div class="big">71.7%</div><p>of goods exports go to the U.S.</p></div>
+      <div style="--c:var(--te)"><small>Minerals</small><h3>Strong upstream</h3><div class="big">C$14.8B → 1.4B</div><p>surplus, stage 1 vs stage 3.</p></div>
+      <div style="--c:var(--am)"><small>Electricity</small><h3>Surplus narrowing</h3><div class="big">27.8 → 10.6</div><p>TWh net exports, 2023–2025.</p></div>
+      <div style="--c:var(--us)"><small>Infrastructure</small><h3>Early</h3><div class="big">0.34 GW</div><p>installed vs about 5.5 GW needed by 2030.</p></div>
+      <div style="--c:var(--us)"><small>AI investment</small><h3>Small</h3><div class="big">US$4.3B</div><p>vs US$285.9B in the U.S.</p></div>
+    </div>
+    <div class="levers">
+      <div><h3>Move up the metal chain</h3><p>Processing minerals further at home is where engineering and manufacturing jobs are created.</p></div>
+      <div><h3>Point power and compute home</h3><p>Net electricity exports are down about 60% in two years. Who that power and compute serves is a choice.</p></div>
+      <div><h3>Protect the first rung</h3><p>A strong downstream only helps people who can get in, and entry-level roles are where the strain shows first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="srcs">
+  <div class="wrap cols">
+    <div>
+      <h3>Sources</h3>
+      <ul>
+        <li>Statistics Canada: Table 12-10-0171-01, merchandise trade by country; The Daily (Feb 2026)</li>
+        <li>Global Affairs Canada: Highlights of Canada's merchandise trade performance</li>
+        <li>Natural Resources Canada: Mineral Trade (2023 edition)</li>
+        <li>Canada Energy Regulator: electricity trade summaries and market snapshots</li>
+        <li>Stanford HAI: 2026 AI Index Report, Economy chapter</li>
+        <li>Canadian Press / CP24 (Jul 2026), reporting government documents on data-centre capacity</li>
+        <li>Statistics Canada: Canadian employment trends in the era of generative AI (36-28-0001, 2026)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Data notes</h3>
+      <ul>
+        <li>Trade shares are goods only. Global Affairs Canada reports slightly different 2024–25 shares (76.3%, 72.5%); this story uses Statistics Canada's. 2015–2018 shares should be re-checked against the raw table.</li>
+        <li>Electricity: the slope chart compares 2023 and 2025; 2023 is derived from CER's 2024 figures, and 2024 values appear on hover. Net exports are exports minus imports.</li>
+        <li>Young-worker values are approximate figures from the study's text. Compute capacity is a government planning figure.</li>
+        <li>Trade, minerals and electricity are in Canadian dollars; AI investment is in U.S. dollars.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+<script>
+/* ============ DATA ============ */
+const D={
+  trade:{years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
+    us:[75.7,75.2,74.7,73.9,74.6,71.8,74.9,76.4,77.2,75.9,71.7],
+    total:[524.1,516.8,546.1,584.3,592.1,522.8,631.7,783.4,767.9,780.9,779.0]},
+  stages:[["Primary products",19.5,4.7],["Smelting & refining",21.6,7.7],["Semi-fabricated",10.0,8.6]],
+  minerals:[["Aluminum",15.146,7.251],["Potash",11.570,0.169],["Copper",9.155,4.575],["Nickel",5.770,1.668],["Uranium",3.230,1.082],["Zinc",2.017,1.184]],
+  power:{years:[2021,2022,2023,2024,2025],exp:[60.0,null,49.5,35.64,32.7],imp:[13.0,null,21.74,23.21,22.1]},
+  ai:{
+    inv:[["United States",285.88],["China",12.41],["United Kingdom",5.90],["France",4.36],["Canada",4.28],["India",4.09],["Germany",3.89],["Israel",3.58]],
+    firms:[["United States",1953],["United Kingdom",172],["China",161],["India",108],["Germany",92],["France",84],["Canada",79],["Israel",64]],
+    comp:[["Installed AI data-centre capacity today",0.337,"c-ca","0.34 GW"],["Estimated need by 2030 (commercial players)",5.5,"c-am","5.5 GW"],["Projects “under planning” (not a forecast)",20,"c-gr","20+ GW"]]
+  },
+  people:{emp:[["All jobs",5,10],["Coding-intensive jobs",0,30]]}
+};
+
+/* ============ HELPERS ============ */
+const $=(s,r=document)=>r.querySelector(s), tip=$('#tip');
+function showTip(html,e){if(!html){hideTip();return}tip.innerHTML=html;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let L=e.clientX+14,T=e.clientY+14;
+  if(L+w>innerWidth-8)L=e.clientX-w-14;if(T+h>innerHeight-8)T=e.clientY-h-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'}
+const hideTip=()=>{tip.hidden=true};
+function bindTip(el,html){el.addEventListener('pointermove',e=>showTip(html,e));el.addEventListener('pointerleave',hideTip)}
+const fmt=(v,d=1)=>Number(v).toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const legendHTML=a=>'<div class="legend">'+a.map(i=>`<span><i class="${i[1]}"></i>${i[0]}</span>`).join('')+'</div>';
+const svgOpen=(W,H,aria)=>`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${aria}">`;
+const chartH=()=>innerWidth<940?Math.max(170,Math.round(innerHeight*.56-210)):350;
+
+function hbars(body,{rows,max,legend}){
+  const usable=body.clientWidth<520?70:78;
+  let h=legend?legendHTML(legend):'';
+  rows.forEach((r,ri)=>{const w=r.v/max*usable;
+    h+=`<div class="hr"><div class="hl">${r.label}</div><div><div class="b" data-r="${ri}"><i class="${r.cls}" style="--w:${w}%"></i><span style="left:calc(${w}% + 6px)">${r.text}</span></div></div></div>`});
+  body.innerHTML=h;
+  body.querySelectorAll('.b').forEach(el=>bindTip(el,rows[+el.dataset.r].tip));
+}
+
+/* line chart; points after `split` are an extension revealed later (body.ext-on) */
+function lineChart(body,{xs,pts,color,y,yfmt,tipFn,notes=[],aria,split}){
+  const W=Math.max(300,body.clientWidth),H=chartH(),m={l:46,r:20,t:20,b:32},iw=W-m.l-m.r,ih=H-m.t-m.b,n=xs.length;
+  const X=i=>m.l+i*iw/(n-1),Y=v=>m.t+ih-(v-y[0])/(y[1]-y[0])*ih;
+  let s=svgOpen(W,H,aria);
+  for(let v=y[0];v<=y[1]+1e-9;v+=y[2]) s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===y[0]?'#17252b':'#e3e0d6'}"/><text class="ax" x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${yfmt(v)}</text>`;
+  xs.forEach((x,i)=>{if(W<520&&i%2&&i!==n-1)return;s+=`<text class="ax" x="${X(i)}" y="${H-10}" text-anchor="middle">${x}</text>`});
+  const seg=(a,b)=>{let l=0;for(let i=a+1;i<=b;i++)l+=Math.hypot(X(i)-X(i-1),Y(pts[i])-Y(pts[i-1]));return l+4};
+  const pl=(a,b)=>pts.slice(a,b+1).map((v,k)=>X(a+k)+','+Y(v)).join(' ');
+  s+=`<polyline class="draw" style="--len:${seg(0,split)}" fill="none" stroke="${color}" stroke-width="2.6" points="${pl(0,split)}"/>`;
+  s+=`<polyline class="extline" style="--len:${seg(split,n-1)}" fill="none" stroke="${color}" stroke-width="2.6" points="${pl(split,n-1)}"/>`;
+  pts.forEach((v,i)=>s+=`<circle class="${i<=split?'fadein':'ext'}" cx="${X(i)}" cy="${Y(v)}" r="3.8" fill="${color}" stroke="#fff" stroke-width="1.5"/>`);
+  s+='<g id="hov"></g>';
+  notes.forEach(nt=>{const px=X(nt.i),py=Y(pts[nt.i]),tx=px+(nt.dx||0),ty=py+nt.dy;
+    s+=`<g class="${nt.i<=split?'fadein':'ext'}"><line x1="${px}" y1="${py+(nt.dy<0?-6:6)}" x2="${tx}" y2="${ty+(nt.dy<0?4:-12)}" stroke="#8a919c"/><text class="note" x="${tx}" y="${ty}" text-anchor="${nt.anchor||'middle'}" font-weight="700">${nt.text}</text></g>`});
+  s+=`<rect id="ov" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  body.innerHTML=s; const svg=$('svg',body);
+  $('#ov',svg).addEventListener('pointermove',e=>{const upto=body.classList.contains('ext-on')?n-1:split;
+    const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);
+    const i=Math.max(0,Math.min(upto,Math.round((px-m.l)/iw*(n-1))));
+    $('#hov',svg).innerHTML=`<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${m.t+ih}" stroke="#17252b" stroke-dasharray="3 3"/><circle cx="${X(i)}" cy="${Y(pts[i])}" r="6.5" fill="none" stroke="${color}" stroke-width="2"/>`;showTip(tipFn(i),e)});
+  $('#ov',svg).addEventListener('pointerleave',()=>{$('#hov',svg).innerHTML='';hideTip()});
+}
+
+/* dumbbell chart */
+function dumbbell(body,{rows,max,step,unit,aria,aName,bName}){
+  const W=Math.max(300,body.clientWidth),narrow=W<520,labW=narrow?0:150,rowH=narrow?(innerWidth<940?46:58):46,m={l:labW+12,r:narrow?84:104,t:6,b:30},H=m.t+m.b+rows.length*rowH,iw=W-m.l-m.r;
+  const X=v=>m.l+v/max*iw;
+  let s=svgOpen(W,H,aria);
+  for(let v=0;v<=max+1e-9;v+=step) s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="#e3e0d6"/><text class="ax" x="${X(v)}" y="${H-10}" text-anchor="middle">${v}</text>`;
+  rows.forEach((r,i)=>{const cy=m.t+i*rowH+(narrow?(rowH>50?38:32):rowH/2),lo=Math.min(r[1],r[2]),hi=Math.max(r[1],r[2]);
+    s+=`<g class="fadein"><text class="row-l" x="0" y="${narrow?m.t+i*rowH+14:cy+4}">${r[0]}</text>`;
+    s+=`<line x1="${X(lo)}" x2="${X(hi)}" y1="${cy}" y2="${cy}" stroke="#c9ccd2" stroke-width="5"/>`;
+    s+=`<circle class="dp" data-i="${i}" cx="${X(r[2])}" cy="${cy}" r="7.5" fill="var(--us)" stroke="#fff" stroke-width="2"/><circle class="dp" data-i="${i}" cx="${X(r[1])}" cy="${cy}" r="7.5" fill="var(--ca)" stroke="#fff" stroke-width="2"/>`;
+    s+=`<text class="note" x="${X(hi)+14}" y="${cy+4}" font-weight="700">+${fmt(r[1]-r[2])}</text></g>`});
+  s+='</svg>';
+  body.innerHTML=legendHTML([[aName,'c-ca'],[bName,'c-us']])+s;
+  body.querySelectorAll('.dp').forEach(el=>{const r=rows[+el.dataset.i];bindTip(el,`<b>${r[0]}</b>${aName}: C$${fmt(r[1])}B<br>${bName}: C$${fmt(r[2])}B<br><span>Surplus: ${fmt(r[1]-r[2])}</span>`)});
+}
+
+/* slope chart: two years, one line per series. Series flagged ext are revealed later (body.ext-on) */
+function slopeChart(body,{years,series,max,aria}){
+  const W=Math.max(300,body.clientWidth),H=chartH(),narrow=W<520,m={l:narrow?44:62,r:narrow?92:116,t:30,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const XL=m.l,XR=m.l+iw,Y=v=>m.t+ih-v/max*ih;
+  const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%';
+  let s=svgOpen(W,H,aria);
+  s+=`<line x1="${XL}" x2="${XR}" y1="${Y(0)}" y2="${Y(0)}" stroke="#d8d8d0"/><text class="ax" x="${XL-26}" y="${Y(0)+4}" text-anchor="end" style="display:${narrow?'none':'block'}">0 TWh</text>`;
+  [[XL,years[0]],[XR,years[1]]].forEach(([x,t])=>{
+    s+=`<line x1="${x}" x2="${x}" y1="${m.t-8}" y2="${Y(0)}" stroke="#c9ccd2" stroke-width="1.5"/><text x="${x}" y="${H-10}" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:#17252b">${t}</text>`});
+  series.forEach((se,i)=>{
+    const y1=Y(se.a),y2=Y(se.b),len=Math.hypot(XR-XL,y2-y1)+4,c=se.ext?'ext':'fadein',pct=Math.round((se.b-se.a)/se.a*100);
+    s+=`<line class="${se.ext?'extline':'draw'}" style="--len:${len}" x1="${XL}" y1="${y1}" x2="${XR}" y2="${y2}" stroke="${se.color}" stroke-width="3.2" stroke-linecap="round"/>`;
+    s+=`<g class="${c}"><circle cx="${XL}" cy="${y1}" r="6.5" fill="${se.color}" stroke="#fff" stroke-width="2"/><circle cx="${XR}" cy="${y2}" r="6.5" fill="${se.color}" stroke="#fff" stroke-width="2"/>`
+      +`<text class="note" x="${XL-13}" y="${y1+4}" text-anchor="end" font-weight="700">${fmt(se.a)}</text>`
+      +`<text class="note" x="${XR+13}" y="${y2-2}" font-weight="700" style="fill:${se.color}">${se.name}</text>`
+      +`<text class="note" x="${XR+13}" y="${y2+13}">${fmt(se.b)} TWh</text>`
+      +`<text class="note" x="${(XL+XR)/2}" y="${(y1+y2)/2-12}" text-anchor="middle" font-weight="700" style="fill:${se.color}">${sg(pct)}</text></g>`;
+  });
+  series.forEach((se,i)=>{s+=`<line class="hit" data-i="${i}" x1="${XL}" y1="${Y(se.a)}" x2="${XR}" y2="${Y(se.b)}" stroke="rgba(0,0,0,0)" stroke-width="22" style="pointer-events:stroke"/>`});
+  s+='</svg>';
+  body.innerHTML=s;
+  body.querySelectorAll('.hit').forEach(el=>{const se=series[+el.dataset.i];
+    const html=`<b>${se.name}</b>${years[0]}: ${fmt(se.a)} TWh<br>2024: ${fmt(se.mid)} TWh<br>${years[1]}: ${fmt(se.b)} TWh`;
+    el.addEventListener('pointermove',e=>{if(se.ext&&!body.classList.contains('ext-on'))return hideTip();showTip(html,e)});
+    el.addEventListener('pointerleave',hideTip)});
+}
+
+/* ranked lollipop chart (HTML) */
+function lollipop(body,{rows,max,focus}){
+  const usable=body.clientWidth<520?70:76;
+  let h='';
+  rows.forEach((r,i)=>{const w=r.v/max*usable;
+    h+=`<div class="lr${r.label===focus?' focus':''}"><div class="hl"><span class="rk">${i+1}</span>${r.label}</div><div class="lt" data-r="${i}"><span class="track"></span><i class="stem ${r.cls}" style="--w:${w}%"></i><b class="dot ${r.cls}" style="--w:${w}%"></b><span class="lv" style="left:calc(${w}% + 16px)">${r.text}</span></div></div>`});
+  body.innerHTML=h;
+  body.querySelectorAll('.lt').forEach(el=>bindTip(el,rows[+el.dataset.r].tip));
+}
+
+/* grouped columns */
+function columns(body,{cats,series,y,yfmt,aria}){
+  const W=Math.max(300,body.clientWidth),H=innerWidth<940?Math.max(200,Math.round(innerHeight*.56-190)):360,m={l:46,r:16,t:26,b:46},iw=W-m.l-m.r,ih=H-m.t-m.b,n=cats.length,k=series.length;
+  const Y=v=>m.t+ih-(v-y[0])/(y[1]-y[0])*ih,gw=iw/n,bw=Math.min(64,gw*.7/k);
+  let s=svgOpen(W,H,aria);
+  for(let v=y[0];v<=y[1]+1e-9;v+=y[2]) s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e0d6"/><text class="ax" x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${yfmt(v)}</text>`;
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#17252b"/>`;
+  cats.forEach((c,ci)=>{const cx=m.l+gw*ci+gw/2;
+    series.forEach((se,si)=>{const v=se.vals[ci]; if(v==null)return; const x=cx-k*bw/2+si*bw+3,top=Math.min(Y(v),Y(0)),h=Math.max(2,Math.abs(Y(v)-Y(0)));
+      s+=`<rect class="cb fadein" data-c="${ci}" data-s="${si}" x="${x}" y="${top}" width="${bw-6}" height="${h}" fill="${se.color}"/>`;
+      s+=`<text class="note fadein" x="${x+(bw-6)/2}" y="${v>=0?top-6:top+h+14}" text-anchor="middle" font-weight="700">${se.label(v)}</text>`});
+    s+=`<text class="ax" x="${cx}" y="${H-24}" text-anchor="middle" style="font-size:12px;fill:#17252b">${c}</text>`});
+  s+='</svg>';
+  body.innerHTML=legendHTML(series.map(x=>[x.name,x.cls]))+s;
+  body.querySelectorAll('.cb').forEach(el=>{const se=series[+el.dataset.s],c=cats[+el.dataset.c];bindTip(el,`<b>${c}</b>${se.name}: ${se.tipText(se.vals[+el.dataset.c])}`)});
+}
+
+/* ============ VIEWS (one per step) ============ */
+const t=D.trade, P=D.power, A=D.ai;
+const colAI=n=>n==='Canada'?'c-ca':n==='United States'?'c-us':'c-gr';
+const ap=v=>v===0?'≈0%':'≈'+(v>0?'+':'−')+Math.abs(v)+'%';
+
+const tradeView=()=>b=>lineChart(b,{xs:t.years,pts:t.us,split:8,color:'#c33b2e',y:[68,80,2],yfmt:v=>v+'%',aria:'Line chart of U.S. share of Canadian exports',
+  tipFn:i=>`<b>${t.years[i]}</b>U.S. share: ${fmt(t.us[i])}%<br><span>Total goods exports: C$${fmt(t.total[i])}B</span>`,
+  notes:[{i:8,text:'2023 peak: 77.2%',dy:-16,dx:-4},{i:10,text:'2025: 71.7%',dy:30,dx:-6,anchor:'end'}]});
+const dumbView=(rows,max,step,title)=>b=>dumbbell(b,{rows,max,step,unit:'C$ billions',aName:'Exports',bName:'Imports',aria:title});
+const powerView=()=>b=>slopeChart(b,{years:['2023','2025'],max:55,aria:'Slope chart of Canada’s electricity imports and exports, 2023 to 2025',series:[
+  {name:'Imports',color:'#263e55',a:P.imp[2],b:P.imp[4],mid:P.imp[3]},
+  {name:'Exports',color:'#d79a35',a:P.exp[2],b:P.exp[4],mid:P.exp[3],ext:true}]});
+
+const V={
+  trade1:{tag:'Chapter 1 · Trade dependence',title:'The U.S. share of Canadian goods exports, 2015–2023',sub:'Percent of total merchandise exports. Axis starts at 68%.',
+    read:'Hover any year. Three-quarters of export dollars have gone south for most of the decade.',src:'Statistics Canada, Table 12-10-0171-01; Global Affairs Canada.',family:'trade',stage:0,render:tradeView()},
+  trade2:{tag:'Chapter 1 · Trade dependence',title:'The U.S. share of Canadian goods exports, 2015–2025',sub:'Percent of total merchandise exports. Axis starts at 68%.',
+    read:'The 4.2-point fall in 2025 is the largest one-year drop in the period.',src:'Statistics Canada, Table 12-10-0171-01; Global Affairs Canada.',family:'trade',stage:1,render:tradeView()},
+  min1:{tag:'Chapter 2 · Critical minerals',title:'The surplus all but disappears at the semi-fabricated stage',sub:'Critical-mineral exports vs imports, 2023, C$ billions. The number at the right is the surplus.',
+    read:'At the primary stage Canada exports about four times what it imports. By stage 3 it buys almost as much as it sells.',src:'Natural Resources Canada, Mineral Trade, 2023.',render:dumbView(D.stages,24,4,'Surplus by value-chain stage')},
+  min2:{tag:'Chapter 2 · Critical minerals',title:'Most major minerals are net exports, led by potash and aluminum',sub:'Domestic exports vs total imports, 2023, C$ billions. The number at the right is the surplus.',
+    read:'Copper and nickel, both used in power grids and electronics, are net exports. The U.S. takes 59% of the total.',src:'Natural Resources Canada, Mineral Trade, 2023.',render:dumbView(D.minerals,16,4,'Surplus by mineral')},
+  pow1:{tag:'Chapter 3 · Electricity',title:'What Canada buys: electricity imports barely moved',sub:'Electricity imports, terawatt-hours (TWh), 2023 to 2025. Hover the line for 2024.',
+    read:'Imports held near 22 TWh, up about 2% over two years.',src:'Canada Energy Regulator, electricity trade summaries (see data notes).',family:'power',stage:0,render:powerView()},
+  pow2:{tag:'Chapter 3 · Electricity',title:'What Canada sells: exports fell by a third',sub:'Electricity exports and imports, terawatt-hours (TWh), 2023 to 2025. Hover a line for 2024.',
+    read:'Exports fell about 34% while imports held, so net exports dropped from 27.8 TWh to 10.6 TWh, about 62%.',src:'Canada Energy Regulator, electricity trade summaries (see data notes).',family:'power',stage:1,render:powerView()},
+  ai1:{tag:'Chapter 4 · AI investment',title:'Private AI investment, 2025: the U.S. is in a league of its own',sub:'US$ billions, top 8 countries',
+    read:'Canada ranks fifth, behind the U.S., China, the U.K. and France.',src:'Stanford HAI, 2026 AI Index Report, Economy chapter.',
+    render:b=>hbars(b,{max:290,rows:A.inv.map(r=>({label:r[0],v:r[1],cls:colAI(r[0]),text:'US$'+fmt(r[1],2)+'B',tip:`<b>${r[0]}</b>US$${fmt(r[1],2)}B in 2025`}))})},
+  ai2:{tag:'Chapter 4 · AI investment',title:'Newly funded AI companies, 2025: ranked',sub:'Number of companies, top 8 countries, ranked high to low',
+    read:'Canada’s 79 new companies rank seventh. The U.S. count is about 25 times higher.',src:'Stanford HAI, 2026 AI Index Report, Economy chapter.',
+    render:b=>lollipop(b,{max:2000,focus:'Canada',rows:A.firms.map(r=>({label:r[0],v:r[1],cls:colAI(r[0]),text:fmt(r[1],0),tip:`<b>${r[0]}</b>${fmt(r[1],0)} newly funded AI companies`}))})},
+  ai3:{tag:'Chapter 4 · AI investment',title:'Canada’s AI computing capacity: installed, needed, proposed',sub:'Gigawatts (GW)',
+    read:'Installed capacity is about 6% of the estimated 2030 need. Officials say most proposed projects are not expected to proceed.',src:'Canadian Press / CP24 (2026), citing government documents.',
+    render:b=>hbars(b,{max:24,rows:A.comp.map(r=>({label:r[0],v:r[1],cls:r[2],text:r[3],tip:`<b>${r[0]}</b>${r[3]}`}))})},
+  ppl1:{tag:'Chapter 5 · The people',title:'Since ChatGPT, coding jobs grew for ages 30–49 but not for ages 15–29',sub:'Change in employment, Nov 2022 to Dec 2025, approximate %',
+    read:'The age gap in coding-intensive jobs has been statistically significant since late 2024.',src:'Statistics Canada, Canadian employment trends in the era of generative AI (36-28-0001, 2026).',
+    render:b=>columns(b,{cats:D.people.emp.map(r=>r[0]),y:[0,35,5],yfmt:v=>v+'%',aria:'Employment change by age',
+      series:[{name:'Ages 15–29',cls:'c-am',color:'#d79a35',vals:D.people.emp.map(r=>r[1]),label:ap,tipText:v=>ap(v)+' since Nov 2022'},
+              {name:'Ages 30–49',cls:'c-us',color:'#263e55',vals:D.people.emp.map(r=>r[2]),label:ap,tipText:v=>ap(v)+' since Nov 2022'}]})},
+  ppl2:{tag:'Chapter 5 · The people',title:'Junior coding vacancies fell further than comparable jobs',sub:'Change in vacancies requiring three years’ experience or less, Q4 2022 to Q3 2025, approximate %',
+    read:'The authors caution that AI cannot be separated from post-pandemic adjustment and trade tensions.',src:'Statistics Canada, 36-28-0001 (2026).',
+    render:b=>columns(b,{cats:['Vacancies, ≤3 years’ experience'],y:[-70,0,10],yfmt:v=>v+'%',aria:'Vacancy change',
+      series:[{name:'Coding-intensive jobs',cls:'c-am',color:'#d79a35',vals:[-60],label:ap,tipText:v=>ap(v)+' since Q4 2022'},
+              {name:'Comparable other jobs',cls:'c-gr',color:'#a9afb8',vals:[-45],label:ap,tipText:v=>ap(v)+' since Q4 2022'}]})}
+};
+
+/* ============ STAGE CONTROLLER ============ */
+const card=$('#card'),body=$('#body');
+let curKey=null,swapTimer=null,extTimer=null;
+function setText(v){
+  $('#tag').textContent=v.tag;$('#ctitle').textContent=v.title;$('#csub').textContent=v.sub;
+  $('#read').textContent=v.read;$('#srcl').textContent='Source: '+v.src;
+}
+function draw(key){
+  const v=V[key];if(!v)return;
+  setText(v);hideTip();v.render(body);
+  clearTimeout(extTimer);
+  body.classList.remove('go','ext-on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    body.classList.add('go');
+    if(v.stage===1)extTimer=setTimeout(()=>body.classList.add('ext-on'),1100);
+  }));
+}
+function show(key,color){
+  if(key===curKey)return;
+  const prev=V[curKey],next=V[key],first=curKey===null;curKey=key;
+  card.style.setProperty('--c',color);
+  clearTimeout(swapTimer);
+  /* same chart, next stage: keep the chart and just continue it */
+  if(!first&&prev&&prev.family&&prev.family===next.family&&body.querySelector('svg')){
+    clearTimeout(extTimer);body.classList.remove('swap');
+    setText(next);
+    body.classList.toggle('ext-on',next.stage===1);
+    return;
+  }
+  if(first||matchMedia('(prefers-reduced-motion:reduce)').matches){draw(key);return}
+  body.classList.add('swap');
+  swapTimer=setTimeout(()=>{draw(key);body.classList.remove('swap')},220);
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(curKey){const k=curKey;draw(k)}},150)});
+
+/* ============ SCROLLAMA ============ */
+const steps=[...document.querySelectorAll('.step')];
+function activate(el){
+  steps.forEach(s=>s.classList.toggle('is-active',s===el));
+  show(el.dataset.view,getComputedStyle(el).getPropertyValue('--c').trim());
+}
+activate(steps[0]);
+if(window.scrollama){
+  const sc=scrollama();
+  sc.setup({step:'.step',offset:0.5}).onStepEnter(r=>activate(r.element));
+  addEventListener('resize',()=>sc.resize());
+}else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(e.target)}),{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>io.observe(s));
+}
+
+/* progress bar */
+const prog=$('#prog');
+function upd(){const h=document.documentElement,max=h.scrollHeight-innerHeight;prog.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',upd,{passive:true});upd();
+</script>
+
+<script>
+(() => {
+  const audio = document.getElementById('storyAudio');
+  const playBtn = document.getElementById('playNarration');
+  const pauseBtn = document.getElementById('pauseNarration');
+  const restartBtn = document.getElementById('restartNarration');
+  const status = document.getElementById('narrationStatus');
+  const clock = document.getElementById('narrationClock');
+  const fill = document.getElementById('narrationFill');
+  const speed = 1.06;
+
+  audio.playbackRate = speed;
+  audio.preservesPitch = true;
+
+  /*
+    These weights follow the spoken script's sections, not equal slide lengths.
+    The hero contains the spoken introduction. The remaining steps split the
+    longer narration sections where the HTML has separate chart states.
+  */
+  const sequence = [
+    ['hero', 48],       // Opening question and introduction
+    ['s-trade1', 38],   // Trade relationship and 2023 peak
+    ['s-trade2', 32],   // 2025 change and diversification
+    ['s-min1', 42],     // Mineral value-chain surplus
+    ['s-min2', 28],     // Mineral examples and U.S. share
+    ['s-pow1', 32],     // Imports and grid context
+    ['s-pow2', 42],     // Export decline and net exports
+    ['s-ai1', 43],      // Private AI investment
+    ['s-ai2', 29],      // Newly funded AI companies
+    ['s-ai3', 59],      // Data-centre capacity
+    ['s-ppl1', 55],     // Young-worker employment trend
+    ['s-ppl2', 40],     // Entry-level vacancies and caveat
+    ['verdict', 85]     // Conclusion and three priorities
+  ];
+
+  let timeline = [];
+  let activeId = null;
+  let rafId = null;
+  const totalWeight = sequence.reduce((sum, item) => sum + item[1], 0);
+
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return '0:00';
+    const value = Math.max(0, Math.floor(seconds));
+    return Math.floor(value / 60) + ':' + String(value % 60).padStart(2, '0');
+  }
+
+  function buildTimeline() {
+    const duration = audio.duration;
+    if (!Number.isFinite(duration) || duration <= 0) return false;
+
+    let accumulated = 0;
+    timeline = sequence.map(([id, weight]) => {
+      const item = { id, at: duration * accumulated / totalWeight };
+      accumulated += weight;
+      return item;
+    });
+    clock.textContent = '0:00 / ' + formatTime(duration / speed);
+    return true;
+  }
+
+  function goToSection(id, force = false) {
+    if (!id || (!force && id === activeId)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    activeId = id;
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    const offset = Math.max(0, top - Math.min(90, window.innerHeight * 0.08));
+
+    // Jump directly to the matching chapter. Smooth scrolling caused the next
+    // chart to appear while the previous sentence was still being spoken.
+    window.scrollTo(0, offset);
+  }
+
+  function updateProgress() {
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    const percent = duration ? Math.min(100, audio.currentTime / duration * 100) : 0;
+    fill.style.width = percent + '%';
+    clock.textContent = formatTime(audio.currentTime / speed) + ' / ' + formatTime(duration / speed);
+  }
+
+  function syncToAudio() {
+    if (audio.paused || audio.ended) {
+      rafId = null;
+      return;
+    }
+
+    if (!timeline.length) buildTimeline();
+
+    if (timeline.length) {
+      let current = timeline[0];
+      for (const item of timeline) {
+        if (audio.currentTime >= item.at) current = item;
+        else break;
+      }
+      goToSection(current.id);
+    }
+
+    updateProgress();
+    rafId = requestAnimationFrame(syncToAudio);
+  }
+
+  function startSync() {
+    if (!timeline.length) buildTimeline();
+    if (rafId === null) rafId = requestAnimationFrame(syncToAudio);
+  }
+
+  audio.addEventListener('loadedmetadata', buildTimeline);
+  audio.addEventListener('durationchange', buildTimeline);
+  audio.addEventListener('timeupdate', updateProgress);
+
+  audio.addEventListener('play', () => {
+    document.body.classList.add('narration-playing');
+    status.textContent = 'Playing · chapters advance with the narration';
+    playBtn.disabled = true;
+    pauseBtn.disabled = false;
+
+    if (!timeline.length) buildTimeline();
+
+    // Immediately show the introduction when playback begins.
+    const current = timeline.length
+      ? [...timeline].reverse().find(item => audio.currentTime >= item.at)
+      : null;
+    goToSection(current ? current.id : 'hero', true);
+    startSync();
+  });
+
+  audio.addEventListener('pause', () => {
+    document.body.classList.remove('narration-playing');
+    if (!audio.ended) status.textContent = 'Paused · press Play to continue';
+    playBtn.disabled = false;
+    pauseBtn.disabled = true;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+  });
+
+  audio.addEventListener('ended', () => {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+    status.textContent = 'Finished · presentation complete';
+    playBtn.disabled = false;
+    pauseBtn.disabled = true;
+    fill.style.width = '100%';
+    goToSection('verdict', true);
+  });
+
+  audio.addEventListener('error', () => {
+    status.textContent = 'Audio could not be loaded. Reopen the downloaded HTML in Chrome.';
+  });
+
+  playBtn.addEventListener('click', async () => {
+    try {
+      if (audio.ended) {
+        audio.currentTime = 0;
+        activeId = null;
+      }
+      await audio.play();
+    } catch (error) {
+      status.textContent = 'Audio could not start. Check that the file is open in Chrome and click Play again.';
+    }
+  });
+
+  pauseBtn.addEventListener('click', () => audio.pause());
+
+  restartBtn.addEventListener('click', async () => {
+    audio.pause();
+    audio.currentTime = 0;
+    activeId = null;
+    fill.style.width = '0%';
+    clock.textContent = '0:00 / ' + formatTime((audio.duration || 0) / speed);
+    status.textContent = 'Restarting presentation…';
+    goToSection('hero', true);
+    try {
+      await audio.play();
+    } catch (error) {
+      status.textContent = 'Ready · click Play to begin';
+    }
+  });
+
+  if (audio.readyState >= 1) buildTimeline();
+})();
+</script>
+
+
+<script>
+(() => {
+  const bar = document.getElementById('narrationPlayer');
+  const audio = document.getElementById('storyAudio');
+  if (!bar || !audio) return;
+  let hideTimer;
+
+  function reveal() {
+    bar.classList.remove('playerbar-hidden');
+    clearTimeout(hideTimer);
+    if (!audio.paused && !audio.ended) {
+      hideTimer = setTimeout(() => bar.classList.add('playerbar-hidden'), 2200);
+    }
+  }
+
+  audio.addEventListener('play', () => {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => bar.classList.add('playerbar-hidden'), 3500);
+  });
+  audio.addEventListener('pause', () => {
+    clearTimeout(hideTimer);
+    bar.classList.remove('playerbar-hidden');
+  });
+  audio.addEventListener('ended', () => {
+    clearTimeout(hideTimer);
+    bar.classList.remove('playerbar-hidden');
+  });
+
+  document.addEventListener('mousemove', event => {
+    if (event.clientY > window.innerHeight - 130) reveal();
+  });
+  document.addEventListener('keydown', reveal);
+})();
+</script>
+
+</body>
+</html>
